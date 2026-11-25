@@ -11,7 +11,7 @@ export type Props = {
 
 const Header = ({ $variant }: Props) => {
   const location = useLocation()
-  const estaEmPerfil = location.pathname === '/perfil'
+  const estaEmPerfil = location.pathname === '/perfil/1'
 
   if (estaEmPerfil === true) {
     return (

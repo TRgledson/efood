@@ -1,61 +1,33 @@
+import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+
 import ProductsList from '../../components/ProductsList'
-import Prato from '../../models/Prato'
 import Banner from '../../components/Banner'
 import Header from '../../components/Header'
+import type { Prato } from '../Home'
 
-import pizza from '../../assets/images/pizza_marquerita.png'
+const Perfil = () => {
+  const { id } = useParams()
 
-const perfilLaDoce: Prato[] = [
-  {
-    id: 1,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
-  },
-  {
-    id: 2,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
-  },
-  {
-    id: 3,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
-  },
-  {
-    id: 4,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
-  },
-  {
-    id: 5,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
-  },
-  {
-    id: 6,
-    description:
-      'A clássica Marguerita: molho de tomate suculento, mussarela derretida, manjericão fresco e um toque de azeite. Sabor e simplicidade!',
-    title: 'Pizza Marguerita',
-    image: pizza
+  const [prato, setPrato] = useState<Prato[]>([])
+
+  useEffect(() => {
+    fetch(`https://api-ebac.vercel.app/api/efood/restaurantes/${id}`)
+      .then((res) => res.json())
+      .then((res) => setPrato(res))
+  }, [id])
+
+  if (!prato) {
+    return <h3>Carregando...</h3>
   }
-]
 
-const Perfil = () => (
-  <>
-    <Header $variant="flex" />
-    <Banner />
-    <ProductsList $grid="prefil" prato={perfilLaDoce} background="black" />
-  </>
-)
+  return (
+    <>
+      <Header $variant="flex" />
+      <Banner />
+      <ProductsList $grid="prefil" prato={prato} background="black" />
+    </>
+  )
+}
 
 export default Perfil

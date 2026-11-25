@@ -1,19 +1,21 @@
-import { useLocation } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 
-import Prato from '../../models/Prato'
-import Product from '../Product'
+import type { ItemCardapio, Prato } from '../../pages/Home'
 import { Container, List } from './styles'
-import CardMenu from '../CardMenu'
+
+import Product from '../Product'
+import Cardapio from '../Cardapio'
 
 export type Props = {
   background: 'white' | 'black'
-  prato: Prato[]
+  prato: Prato[] | ItemCardapio[]
   $grid: 'home' | 'prefil'
 }
 
 const ProductsList = ({ background, prato, $grid }: Props) => {
+  const { id } = useParams()
   const location = useLocation()
-  const estaEmPerfil = location.pathname === '/perfil'
+  const estaEmPerfil = location.pathname === `/perfil/${id}`
 
   return (
     <Container background={background}>
@@ -21,21 +23,26 @@ const ProductsList = ({ background, prato, $grid }: Props) => {
         <List $grid={$grid}>
           {estaEmPerfil
             ? prato.map((pratoItem) => (
-                <CardMenu
+                <Cardapio
                   key={pratoItem.id}
-                  description={pratoItem.description}
-                  image={pratoItem.image}
-                  title={pratoItem.title}
+                  descricao={pratoItem.descricao}
+                  foto={pratoItem.capa}
+                  nome={pratoItem.titulo}
                 />
               ))
             : prato.map((pratoItem) => (
                 <Product
+                  id={pratoItem.id}
                   key={pratoItem.id}
-                  description={pratoItem.description}
-                  image={pratoItem.image}
-                  infos={pratoItem.infos as []}
-                  title={pratoItem.title}
-                  score={pratoItem.score as string}
+                  description={pratoItem.descricao}
+                  image={pratoItem.capa}
+                  infos={[
+                    pratoItem.tipo.charAt(0).toUpperCase() +
+                      pratoItem.tipo.slice(1),
+                    pratoItem.destacado ? 'Destaque da semana' : null
+                  ].filter((info): info is string => info !== null)}
+                  title={pratoItem.titulo}
+                  score={pratoItem.avaliacao as number}
                 />
               ))}
         </List>
