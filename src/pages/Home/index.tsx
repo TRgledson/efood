@@ -32,9 +32,10 @@ const Home = () => {
       .then((res) => setPrato(res))
   }, [])
 
-  if (!prato) {
+  if (prato.length === 0) {
     return <h3>Carregando...</h3>
   }
+
   return (
     <>
       <Header $variant="block" />

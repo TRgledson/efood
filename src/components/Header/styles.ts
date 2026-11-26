@@ -26,6 +26,12 @@ export const Titulo = styled.h1<Props>`
   margin-bottom: ${(props) => (props.$variant === 'flex' ? '80px' : '40px')};
   margin-top: ${(props) => (props.$variant === 'flex' ? '80px' : '136px')};
 
+  a {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+  }
+
   ${(props) =>
     props.$variant === 'flex' &&
     `

@@ -7,6 +7,12 @@ export const Card = styled.div`
   margin-bottom: 32px;
   padding: 8px;
   color: ${cores.amareloClaro};
+  display: flex;
+  flex-direction: column;
+
+  ${ButtonContainer} {
+    margin-top: auto;
+  }
 `
 
 export const ImageCard = styled.img`
@@ -27,6 +33,7 @@ export const Descricao = styled.p`
   display: block;
   font-weight: 400;
   margin-top: 8px;
+  margin-bottom: 8px;
 `
 
 export const Modal = styled.div`
@@ -50,7 +57,7 @@ export const Modal = styled.div`
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.8);
   }
 
   ${Card} {

@@ -6,17 +6,25 @@ import type { ItemCardapio } from '../../pages/Home'
 
 interface Props {
   foto: string
+  preco: number
   nome: string
   descricao: string
+  porcao: string
+  id: number
 }
 
 interface ModalState extends ItemCardapio {
-  preco: number
-  porcao: string
   isVisible: boolean
 }
 
-const Cardapio = ({ descricao, foto, nome }: Props) => {
+const formataPreco = (preco = 0) => {
+  return new Intl.NumberFormat(`pt-BR`, {
+    style: 'currency',
+    currency: 'BRL'
+  }).format(preco)
+}
+
+const Cardapio = ({ descricao, foto, nome, porcao, preco, id }: Props) => {
   const [modal, setModal] = useState<ModalState>({
     foto: '',
     nome: '',
@@ -51,7 +59,14 @@ const Cardapio = ({ descricao, foto, nome }: Props) => {
           title="Clique aqui para adcionar ao carrinho."
           onClick={() => {
             setModal({
-              ModalState[]})
+              foto,
+              nome,
+              descricao,
+              preco,
+              porcao,
+              id,
+              isVisible: true
+            })
           }}
         >
           Mais detalhes
@@ -68,20 +83,20 @@ const Cardapio = ({ descricao, foto, nome }: Props) => {
             />
           </header>
           <div>
-            <S.ImageCard src={modal.foto} alt={nome} />
+            <S.ImageCard src={modal.foto} alt={modal.nome} />
             <div>
               <S.Titulo>{modal.nome}</S.Titulo>
               <S.Descricao>
                 {modal.descricao}
                 <br /> <br />
-                {modal.porcao}
+                Serve: de {modal.porcao}
               </S.Descricao>
               <Button
                 type="button"
                 to="/home"
                 title="Clique aqui para adcionar ao carrinho."
               >
-                {`Adicionar ao Carrinho - ${modal.preco}`}
+                {`Adicionar ao Carrinho - ${formataPreco(modal.preco)}`}
               </Button>
             </div>
           </div>

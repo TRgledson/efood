@@ -4,28 +4,31 @@ import { useEffect, useState } from 'react'
 import ProductsList from '../../components/ProductsList'
 import Banner from '../../components/Banner'
 import Header from '../../components/Header'
-import type { Prato } from '../Home'
+import type { ItemCardapio, Prato } from '../Home'
 
 const Perfil = () => {
   const { id } = useParams()
-
-  const [prato, setPrato] = useState<Prato[]>([])
+  const [prato, setPrato] = useState<Prato | null>(null)
+  const [cardapio, setCardapio] = useState<ItemCardapio[]>([])
 
   useEffect(() => {
     fetch(`https://api-ebac.vercel.app/api/efood/restaurantes/${id}`)
       .then((res) => res.json())
-      .then((res) => setPrato(res))
+      .then((res) => {
+        setPrato(res)
+        setCardapio(res.cardapio)
+      })
   }, [id])
 
-  if (!prato) {
+  if (!prato || cardapio.length === 0) {
     return <h3>Carregando...</h3>
   }
 
   return (
     <>
       <Header $variant="flex" />
-      <Banner />
-      <ProductsList $grid="prefil" prato={prato} background="black" />
+      <Banner prato={prato} />
+      <ProductsList $grid="prefil" prato={cardapio} background="black" />
     </>
   )
 }

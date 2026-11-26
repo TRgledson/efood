@@ -15,7 +15,7 @@ export const Links = styled.ul`
   justify-content: center;
 `
 
-export const Link = styled.a`
+export const Linke = styled.a`
   text-decoration: none;
   margin-right: 8px;
   cursor: pointer;

@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 
 import { HeaderBar, Titulo } from './styles'
 
@@ -10,8 +10,9 @@ export type Props = {
 }
 
 const Header = ({ $variant }: Props) => {
+  const { id } = useParams()
   const location = useLocation()
-  const estaEmPerfil = location.pathname === '/perfil/1'
+  const estaEmPerfil = location.pathname === `/perfil/${id}`
 
   if (estaEmPerfil === true) {
     return (
@@ -20,7 +21,9 @@ const Header = ({ $variant }: Props) => {
         style={{ backgroundImage: `url(${headerImg})` }}
       >
         <div className="container">
-          <Titulo $variant={$variant}>Restaurantes</Titulo>
+          <Titulo $variant={$variant}>
+            <Link to="/">Restaurantes</Link>
+          </Titulo>
           <Link to="/">
             <img src={logo} alt="EFOOD"></img>
           </Link>

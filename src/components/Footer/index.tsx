@@ -1,4 +1,5 @@
-import { Container, FooterSection, Link, Links } from './styles'
+import { Link } from 'react-router-dom'
+import { Container, FooterSection, Linke, Links } from './styles'
 import instagram from '../../assets/images/instagram.png'
 import facebook from '../../assets/images/facebook.png'
 import twitter from '../../assets/images/twitter.png'
@@ -8,22 +9,24 @@ const Footer = () => (
   <Container>
     <div className="container">
       <FooterSection>
-        <img src={logo} alt="EFOOD"></img>
+        <Link to="/">
+          <img src={logo} alt="EFOOD"></img>
+        </Link>
         <Links>
           <li>
-            <Link>
+            <Linke>
               <img src={instagram} alt="Instagram" />
-            </Link>
+            </Linke>
           </li>
           <li>
-            <Link>
+            <Linke>
               <img src={facebook} alt="Facebook" />
-            </Link>
+            </Linke>
           </li>
           <li>
-            <Link>
+            <Linke>
               <img src={twitter} alt="X" />
-            </Link>
+            </Linke>
           </li>
         </Links>
       </FooterSection>

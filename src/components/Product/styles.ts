@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import { cores } from '../../styles'
 import { TagContainer } from '../Tag/styles'
+import { ButtonLink } from '../Button/styles'
 
 export const Card = styled.div`
   background-color: ${cores.branco};
@@ -8,6 +9,13 @@ export const Card = styled.div`
   margin-bottom: 48px;
   border: solid 1px;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+
+  ${ButtonLink} {
+    margin-top: auto;
+    align-self: flex-start;
+  }
 
   ${TagContainer} {
     margin-right: 8px;
@@ -34,6 +42,7 @@ export const Descricao = styled.p`
   display: block;
   font-weight: 400;
   padding: 8px;
+  margin-bottom: 8px;
 `
 
 export const Infos = styled.div`
