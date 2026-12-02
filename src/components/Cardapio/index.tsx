@@ -17,7 +17,8 @@ interface ModalState extends ItemCardapio {
   isVisible: boolean
 }
 
-const formataPreco = (preco = 0) => {
+// eslint-disable-next-line react-refresh/only-export-components
+export const formataPreco = (preco = 0) => {
   return new Intl.NumberFormat(`pt-BR`, {
     style: 'currency',
     currency: 'BRL'
