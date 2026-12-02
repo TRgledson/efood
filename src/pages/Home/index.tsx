@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
-
 import ProductsList from '../../components/ProductsList'
 import Header from '../../components/Header'
+import { useGetRestaurantesQuery } from '../../services/api'
 
 export interface ItemCardapio {
   id: number
@@ -24,24 +23,18 @@ export type Prato = {
 }
 
 const Home = () => {
-  const [prato, setPrato] = useState<Prato[]>([])
+  const { data: prato } = useGetRestaurantesQuery()
 
-  useEffect(() => {
-    fetch(`https://api-ebac.vercel.app/api/efood/restaurantes`)
-      .then((res) => res.json())
-      .then((res) => setPrato(res))
-  }, [])
-
-  if (prato.length === 0) {
-    return <h3>Carregando...</h3>
+  if (prato) {
+    return (
+      <>
+        <Header $variant="block" />
+        <ProductsList $grid="home" prato={prato} background="white" />
+      </>
+    )
   }
 
-  return (
-    <>
-      <Header $variant="block" />
-      <ProductsList $grid="home" prato={prato} background="white" />
-    </>
-  )
+  return <h3>Carregando...</h3>
 }
 
 export default Home
