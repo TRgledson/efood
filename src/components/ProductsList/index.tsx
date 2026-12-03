@@ -30,15 +30,7 @@ const ProductsList = ({ background, prato, $grid }: Props) => {
         <List $grid={$grid}>
           {estaEmPerfil
             ? (prato as ItemCardapio[]).map((pratoItem) => (
-                <Cardapio
-                  key={pratoItem.id}
-                  descricao={pratoItem.descricao}
-                  foto={pratoItem.foto}
-                  nome={pratoItem.nome}
-                  preco={pratoItem.preco}
-                  porcao={pratoItem.porcao}
-                  id={pratoItem.id}
-                />
+                <Cardapio key={pratoItem.id} Cardapio={pratoItem} />
               ))
             : (prato as Prato[]).map((pratoItem) => (
                 <Product

@@ -1,6 +1,5 @@
 import { styled } from 'styled-components'
-import { cores } from '../../styles'
-import { TagContainer } from '../Tag/styles'
+import { breakpoints, cores } from '../../styles'
 import { ButtonContainer } from '../Button/styles'
 
 import lixeiro from '../../assets/images/lixeiro.png'
@@ -32,9 +31,13 @@ export const CartContainer = styled.div`
 export const Sidebar = styled.aside`
   background-color: ${cores.laranja};
   z-index: 1;
-  padding: 40px 16px 0 16px;
+  padding: 32px 8px 0 8px;
   max-width: 360px;
   width: 100%;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    width: 70%;
+  }
 
   ${ButtonContainer} {
     max-width: 100%;
@@ -43,10 +46,11 @@ export const Sidebar = styled.aside`
 `
 
 export const Prices = styled.p`
-  font-weight: bold;
+  font-weight: 700;
   font-size: 14px;
   color: ${cores.amareloClaro};
-  margin-bottom: 24px;
+  margin-top: 24px;
+  margin-bottom: 16px;
 `
 
 export const CartItem = styled.li`
@@ -54,31 +58,27 @@ export const CartItem = styled.li`
   background-color: ${cores.amareloClaro};
   padding: 8px 0;
   position: relative;
+  margin-bottom: 16px;
 
   img {
     height: 80px;
     width: 80px;
     object-fit: cover;
-    margin-right: 24px;
+    margin: 0px 8px 8px 8px;
   }
 
   h3 {
     color: ${cores.laranja};
-    font-weight: bold;
-    font-size: 16px;
+    font-weight: 900;
+    font-size: 18px;
+    margin-bottom: 16px;
   }
 
   span {
     display: block;
     color: ${cores.laranja};
-    font-weight: bold;
+    font-weight: 400;
     font-size: 14px;
-  }
-
-  ${TagContainer} {
-    margin-right: 8px;
-    margin-top: 8px;
-    margin-bottom: 16px;
   }
 
   button {
@@ -87,9 +87,10 @@ export const CartItem = styled.li`
     height: 16px;
     border: none;
     background-color: transparent;
+    background-size: contain;
     position: absolute;
-    top: 8;
-    right: 0;
+    bottom: 8px;
+    right: 8px;
     cursor: pointer;
   }
 `

@@ -3,14 +3,11 @@ import Button from '../Button'
 import fechar from '../../assets/images/fechar.png'
 import { useState } from 'react'
 import type { ItemCardapio } from '../../pages/Home'
+import { useDispatch } from 'react-redux'
+import { add, open } from '../../store/reducers/cart'
 
 interface Props {
-  foto: string
-  preco: number
-  nome: string
-  descricao: string
-  porcao: string
-  id: number
+  Cardapio: ItemCardapio
 }
 
 interface ModalState extends ItemCardapio {
@@ -25,7 +22,7 @@ export const formataPreco = (preco = 0) => {
   }).format(preco)
 }
 
-const Cardapio = ({ descricao, foto, nome, porcao, preco, id }: Props) => {
+const Cardapio = ({ Cardapio }: Props) => {
   const [modal, setModal] = useState<ModalState>({
     foto: '',
     nome: '',
@@ -48,24 +45,31 @@ const Cardapio = ({ descricao, foto, nome, porcao, preco, id }: Props) => {
     })
   }
 
+  const dispatch = useDispatch()
+
+  const addToCart = () => {
+    dispatch(add(Cardapio))
+    dispatch(open())
+  }
+
   return (
     <>
       <S.Card>
-        <S.ImageCard src={foto} alt={nome} />
-        <S.Titulo>{nome}</S.Titulo>
-        <S.Descricao>{descricao}</S.Descricao>
+        <S.ImageCard src={Cardapio.foto} alt={Cardapio.nome} />
+        <S.Titulo>{Cardapio.nome}</S.Titulo>
+        <S.Descricao>{Cardapio.descricao}</S.Descricao>
         <Button
           type="button"
           to="/home"
-          title="Clique aqui para adcionar ao carrinho."
+          title="Clique aqui para ver mais detalhes."
           onClick={() => {
             setModal({
-              foto,
-              nome,
-              descricao,
-              preco,
-              porcao,
-              id,
+              foto: Cardapio.foto,
+              nome: Cardapio.nome,
+              descricao: Cardapio.descricao,
+              preco: Cardapio.preco,
+              porcao: Cardapio.porcao,
+              id: Cardapio.id,
               isVisible: true
             })
           }}
@@ -96,6 +100,7 @@ const Cardapio = ({ descricao, foto, nome, porcao, preco, id }: Props) => {
                 type="button"
                 to="/home"
                 title="Clique aqui para adcionar ao carrinho."
+                onClick={addToCart}
               >
                 {`Adicionar ao Carrinho - ${formataPreco(modal.preco)}`}
               </Button>

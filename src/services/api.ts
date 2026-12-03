@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-import type { Prato } from '../pages/Home'
+import type { ItemCardapio, Prato } from '../pages/Home'
 
 const api = createApi({
   baseQuery: fetchBaseQuery({
@@ -9,7 +9,7 @@ const api = createApi({
     getRestaurantes: builder.query<Prato[], void>({
       query: () => 'restaurantes'
     }),
-    getItemCardapio: builder.query<Prato['cardapio'], string>({
+    getItemCardapio: builder.query<ItemCardapio[], string>({
       query: (id) => `restaurantes/${id}`,
       transformResponse: (resp: Prato) => resp.cardapio
     }),

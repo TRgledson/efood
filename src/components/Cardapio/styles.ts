@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { cores, breakpoints } from '../../styles'
 import { ButtonContainer } from '../Button/styles'
 
 export const Card = styled.div`
@@ -75,6 +75,21 @@ export const Modal = styled.div`
         padding-right: 24px;
       }
     }
+
+    @media (max-width: ${breakpoints.mobile}) {
+      max-width: 90%;
+      padding: 8px 24px 32px 24px;
+
+      div {
+        display: block;
+        padding: 0;
+
+        div {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
+    }
   }
 
   header {
@@ -96,6 +111,9 @@ export const Modal = styled.div`
 
   ${Titulo} {
     margin-top: 0;
+    @media (max-width: ${breakpoints.mobile}) {
+      margin-top: 16px;
+    }
   }
 
   ${ButtonContainer} {
@@ -109,5 +127,11 @@ export const Modal = styled.div`
   img {
     width: 280px;
     height: 280px;
+
+    @media (max-width: ${breakpoints.mobile}) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 `

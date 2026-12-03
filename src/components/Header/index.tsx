@@ -1,6 +1,9 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { HeaderBar, Titulo } from './styles'
+import type { RootReducer } from '../../store'
+import { open } from '../../store/reducers/cart'
 
 import headerImg from '../../assets/images/fundoHeader.png'
 import logo from '../../assets/images/logo.png'
@@ -13,7 +16,12 @@ const Header = ({ $variant }: Props) => {
   const { id } = useParams()
   const location = useLocation()
   const estaEmPerfil = location.pathname === `/perfil/${id}`
+  const dispatch = useDispatch()
+  const { items } = useSelector((state: RootReducer) => state.cart)
 
+  const openCart = () => {
+    dispatch(open())
+  }
   if (estaEmPerfil === true) {
     return (
       <HeaderBar
@@ -27,7 +35,9 @@ const Header = ({ $variant }: Props) => {
           <Link to="/">
             <img src={logo} alt="EFOOD"></img>
           </Link>
-          <Titulo $variant={$variant}>0 produto(s) no carrinho</Titulo>
+          <Titulo $variant={$variant}>
+            <a onClick={openCart}>{items.length} produto(s) no carrinho</a>
+          </Titulo>
         </div>
       </HeaderBar>
     )

@@ -7,6 +7,12 @@ export const cores = {
   branco: '#fefffe'
 }
 
+export const breakpoints = {
+  desktop: '1024px',
+  tablet: '768px',
+  mobile: '440px'
+}
+
 export const GlobalCss = createGlobalStyle`
   * {
     margin: 0;
@@ -27,8 +33,12 @@ export const GlobalCss = createGlobalStyle`
     width: 100%;
     margin: 0 auto;
 
-    @media (max-width: 768px) {
+    @media (max-width: ${breakpoints.tablet}) {
       width: 80%;
+    }
+
+    @media (max-width: ${breakpoints.mobile}) {
+      width: 90%;
     }
   }
 `
