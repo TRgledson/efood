@@ -9,20 +9,24 @@ import { useGetBannerQuery, useGetItemCardapioQuery } from '../../services/api'
 
 const Perfil = () => {
   const { id } = useParams()
-  const { data: cardapio } = useGetItemCardapioQuery(id ?? skipToken)
-  const { data: prato } = useGetBannerQuery(id ?? skipToken)
+  const { data: menu, isLoading: isLoadingMenu } = useGetItemCardapioQuery(
+    id ?? skipToken
+  )
+  const { data: restaurant, isLoading: isLoadingRestaurant } =
+    useGetBannerQuery(id ?? skipToken)
 
-  if (prato && cardapio) {
-    return (
-      <>
-        <Header $variant="flex" />
-        <Banner prato={prato} />
-        <ProductsList $grid="prefil" prato={cardapio} background="black" />
-      </>
-    )
-  }
-
-  return <h3>Carregando...</h3>
+  return (
+    <>
+      <Header $variant="flex" />
+      <Banner isLoading={isLoadingRestaurant} restaurant={restaurant} />
+      <ProductsList
+        $grid="prefil"
+        options={menu}
+        background="orange"
+        isLoading={isLoadingMenu}
+      />
+    </>
+  )
 }
 
 export default Perfil

@@ -1,21 +1,28 @@
-import type { Prato } from '../../pages/Home'
-import { Imagem, Origem, Titulo } from './styles'
+import Loader from '../Loader'
+import * as S from './styles'
 
 type Props = {
-  prato: Prato
+  restaurant?: Restaurant
+  isLoading: boolean
 }
 
-const getTipo = (prato: Prato): string[] => {
-  return [prato.tipo.charAt(0).toUpperCase() + prato.tipo.slice(1)]
+const getTipo = (restaurant: Restaurant): string[] => {
+  return [restaurant.tipo.charAt(0).toUpperCase() + restaurant.tipo.slice(1)]
 }
 
-const Banner = ({ prato }: Props) => (
-  <Imagem style={{ backgroundImage: `url(${prato.capa})` }}>
-    <div className="container">
-      <Origem>{getTipo(prato)}</Origem>
-      <Titulo>{prato.titulo}</Titulo>
-    </div>
-  </Imagem>
-)
+const Banner = ({ restaurant, isLoading }: Props) => {
+  if (isLoading || !restaurant) {
+    return <Loader />
+  }
+
+  return (
+    <S.Imagem style={{ backgroundImage: `url(${restaurant.capa})` }}>
+      <div className="container">
+        <S.Origem>{getTipo(restaurant)}</S.Origem>
+        <S.Titulo>{restaurant.titulo}</S.Titulo>
+      </div>
+    </S.Imagem>
+  )
+}
 
 export default Banner

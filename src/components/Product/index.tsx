@@ -1,7 +1,9 @@
 import Tag from '../Tag'
-import * as S from './styles'
-import estrela from '../../assets/images/estrela.png'
 import Button from '../Button'
+
+import estrela from '../../assets/images/estrela.png'
+
+import * as S from './styles'
 
 type Props = {
   description: string

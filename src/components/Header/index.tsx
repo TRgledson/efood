@@ -1,12 +1,13 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { HeaderBar, Titulo } from './styles'
 import type { RootReducer } from '../../store'
 import { open } from '../../store/reducers/cart'
 
 import headerImg from '../../assets/images/fundoHeader.png'
 import logo from '../../assets/images/logo.png'
+
+import * as S from './styles'
 
 export type Props = {
   $variant: 'flex' | 'block'
@@ -22,39 +23,40 @@ const Header = ({ $variant }: Props) => {
   const openCart = () => {
     dispatch(open())
   }
+
   if (estaEmPerfil === true) {
     return (
-      <HeaderBar
+      <S.HeaderBar
         $variant={$variant}
         style={{ backgroundImage: `url(${headerImg})` }}
       >
         <div className="container">
-          <Titulo $variant={$variant}>
+          <S.Titulo $variant={$variant}>
             <Link to="/">Restaurantes</Link>
-          </Titulo>
+          </S.Titulo>
           <Link to="/">
             <img src={logo} alt="EFOOD"></img>
           </Link>
-          <Titulo $variant={$variant}>
+          <S.Titulo $variant={$variant}>
             <a onClick={openCart}>{items.length} produto(s) no carrinho</a>
-          </Titulo>
+          </S.Titulo>
         </div>
-      </HeaderBar>
+      </S.HeaderBar>
     )
   }
   return (
-    <HeaderBar
+    <S.HeaderBar
       $variant={$variant}
       style={{ backgroundImage: `url(${headerImg})` }}
     >
       <div className="container">
         <img src={logo} alt="EFOOD"></img>
-        <Titulo $variant={$variant}>
+        <S.Titulo $variant={$variant}>
           Viva experiências gastronômicas <br />
           no conforto da sua casa
-        </Titulo>
+        </S.Titulo>
       </div>
-    </HeaderBar>
+    </S.HeaderBar>
   )
 }
 

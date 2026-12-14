@@ -1,10 +1,14 @@
-import * as S from './styles'
-import Button from '../Button'
-import fechar from '../../assets/images/fechar.png'
-import { useState } from 'react'
-import type { ItemCardapio } from '../../pages/Home'
 import { useDispatch } from 'react-redux'
+import { useState } from 'react'
+
+import Button from '../Button'
+
+import fechar from '../../assets/images/fechar.png'
+
 import { add, open } from '../../store/reducers/cart'
+
+import * as S from './styles'
+import { parseToBrl } from '../../utils'
 
 interface Props {
   Cardapio: ItemCardapio
@@ -12,14 +16,6 @@ interface Props {
 
 interface ModalState extends ItemCardapio {
   isVisible: boolean
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const formataPreco = (preco = 0) => {
-  return new Intl.NumberFormat(`pt-BR`, {
-    style: 'currency',
-    currency: 'BRL'
-  }).format(preco)
 }
 
 const Cardapio = ({ Cardapio }: Props) => {
@@ -102,7 +98,7 @@ const Cardapio = ({ Cardapio }: Props) => {
                 title="Clique aqui para adcionar ao carrinho."
                 onClick={addToCart}
               >
-                {`Adicionar ao Carrinho - ${formataPreco(modal.preco)}`}
+                {`Adicionar ao Carrinho - ${parseToBrl(modal.preco)}`}
               </Button>
             </div>
           </div>

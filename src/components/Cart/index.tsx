@@ -1,12 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux'
 
-import { Overlay, CartContainer, Sidebar, Prices, CartItem } from './styles'
+import Button from '../Button'
 
 import type { RootReducer } from '../../store'
 import { close, remove } from '../../store/reducers/cart'
-import { formataPreco } from '../Cardapio'
 
-import Button from '../Button'
+import * as S from './styles'
+import { parseToBrl } from '../../utils'
 
 const Cart = () => {
   const { isOpen, items } = useSelector((state: RootReducer) => state.cart)
@@ -25,28 +25,41 @@ const Cart = () => {
   const removeItem = (id: number) => {
     dispatch(remove(id))
   }
+
   return (
-    <CartContainer className={isOpen ? 'is-open' : ''}>
-      <Overlay onClick={closeCart} />
-      <Sidebar className="barra lateral">
-        <ul>
-          {items.map((item) => (
-            <CartItem key={item.id}>
-              <img src={item.foto} alt={item.nome} />
-              <div>
-                <h3>{item.nome}</h3>
-                <span>{formataPreco(item.preco)}</span>
-              </div>
-              <button onClick={() => removeItem(item.id)} type="button" />
-            </CartItem>
-          ))}
-        </ul>
-        <Prices>Total de {formataPreco(getTotalPrice())}</Prices>
-        <Button title="Clique aqui para continuar com a entrega" type="button">
-          Continuar com a entrega
-        </Button>
-      </Sidebar>
-    </CartContainer>
+    <S.CartContainer className={isOpen ? 'is-open' : ''}>
+      <S.Overlay onClick={closeCart} />
+      <S.Sidebar className="barra lateral">
+        {items.length > 0 ? (
+          <>
+            <ul>
+              {items.map((item) => (
+                <S.CartItem key={item.id}>
+                  <img src={item.foto} alt={item.nome} />
+                  <div>
+                    <h3>{item.nome}</h3>
+                    <span>{parseToBrl(item.preco)}</span>
+                  </div>
+                  <button onClick={() => removeItem(item.id)} type="button" />
+                </S.CartItem>
+              ))}
+            </ul>
+            <S.Prices>Total de {parseToBrl(getTotalPrice())}</S.Prices>
+            <Button
+              title="Clique aqui para continuar com a entrega"
+              type="button"
+            >
+              Continuar com a entrega
+            </Button>
+          </>
+        ) : (
+          <p className="empty-text">
+            O Carrinho está vazio adicione pelo menos um prato para continuar
+            com o pedido.
+          </p>
+        )}
+      </S.Sidebar>
+    </S.CartContainer>
   )
 }
 

@@ -1,42 +1,44 @@
 import { Link } from 'react-router-dom'
-import { Container, FooterSection, Linke, Links } from './styles'
+
 import instagram from '../../assets/images/instagram.png'
 import facebook from '../../assets/images/facebook.png'
 import twitter from '../../assets/images/twitter.png'
 import logo from '../../assets/images/logo.png'
 
+import * as S from './styles'
+
 const Footer = () => (
-  <Container>
+  <S.Container>
     <div className="container">
-      <FooterSection>
+      <S.FooterSection>
         <Link to="/">
           <img src={logo} alt="EFOOD"></img>
         </Link>
-        <Links>
+        <S.Links>
           <li>
-            <Linke>
+            <S.Linke>
               <img src={instagram} alt="Instagram" />
-            </Linke>
+            </S.Linke>
           </li>
           <li>
-            <Linke>
+            <S.Linke>
               <img src={facebook} alt="Facebook" />
-            </Linke>
+            </S.Linke>
           </li>
           <li>
-            <Linke>
+            <S.Linke>
               <img src={twitter} alt="X" />
-            </Linke>
+            </S.Linke>
           </li>
-        </Links>
-      </FooterSection>
+        </S.Links>
+      </S.FooterSection>
       <p>
         A efood é uma plataforma para divulgação de estabelecimentos, a
         responsabilidade pela entrega, qualidade <br /> dos produtos é toda do
         estabelecimento contratado.
       </p>
     </div>
-  </Container>
+  </S.Container>
 )
 
 export default Footer

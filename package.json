@@ -12,17 +12,22 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
+    "formik": "^2.4.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-input-mask": "^2.0.4",
     "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.5",
-    "styled-components": "^6.6.0"
+    "react-spinners": "^0.17.1",
+    "styled-components": "^6.6.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/react-input-mask": "^3.0.6",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",

@@ -5,7 +5,7 @@ import { breakpoints, cores } from '../../styles'
 import { Card } from '../Product/styles'
 
 export const Container = styled.section<
-  Omit<Props, 'title' | 'prato' | '$grid'>
+  Omit<Props, 'title' | 'options' | '$grid' | 'isLoading'>
 >`
   padding: 32px 0;
 
@@ -23,7 +23,9 @@ export const Container = styled.section<
   }
 `
 
-export const List = styled.ul<Omit<Props, 'title' | 'prato' | 'background'>>`
+export const List = styled.ul<
+  Omit<Props, 'isLoading' | 'title' | 'options' | 'background'>
+>`
   display: grid;
   grid-template-columns: ${(props) =>
     props.$grid === 'home' ? '1fr 1fr' : '1fr 1fr 1fr'};

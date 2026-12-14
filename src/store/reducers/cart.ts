@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import type { ItemCardapio } from '../../pages/Home'
 
 type CartState = {
   items: ItemCardapio[]
