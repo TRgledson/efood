@@ -4,3 +4,9 @@ export const parseToBrl = (preco = 0) => {
     currency: 'BRL'
   }).format(preco)
 }
+
+export const getTotalPrice = (items: ItemCardapio[]) => {
+  return items.reduce((acumulador, valorAtual) => {
+    return (acumulador += valorAtual.preco!)
+  }, 0)
+}
