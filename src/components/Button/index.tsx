@@ -11,7 +11,7 @@ type Props = {
 const Button = ({ type, title, to, onClick, children }: Props) => {
   if (type === 'button' || type === 'submit') {
     return (
-      <S.ButtonContainer type="button" title={title} onClick={onClick}>
+      <S.ButtonContainer type={type} title={title} onClick={onClick}>
         {children}
       </S.ButtonContainer>
     )

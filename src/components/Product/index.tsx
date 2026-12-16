@@ -17,7 +17,7 @@ type Props = {
 const Product = ({ description, image, infos, score, title, id }: Props) => {
   return (
     <S.Card>
-      <S.ImageMenu src={image} alt={title} />
+      <S.ImageMenu src={image || undefined} alt={title} />
       <S.Infos>
         {infos.map((info) => (
           <Tag key={info}>{info}</Tag>

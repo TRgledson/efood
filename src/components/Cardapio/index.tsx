@@ -51,7 +51,7 @@ const Cardapio = ({ Cardapio }: Props) => {
   return (
     <>
       <S.Card>
-        <S.ImageCard src={Cardapio.foto} alt={Cardapio.nome} />
+        <S.ImageCard src={Cardapio.foto || undefined} alt={Cardapio.nome} />
         <S.Titulo>{Cardapio.nome}</S.Titulo>
         <S.Descricao>{Cardapio.descricao}</S.Descricao>
         <Button
@@ -84,7 +84,7 @@ const Cardapio = ({ Cardapio }: Props) => {
             />
           </header>
           <div>
-            <S.ImageCard src={modal.foto} alt={modal.nome} />
+            <S.ImageCard src={modal.foto || undefined} alt={modal.nome} />
             <div>
               <S.Titulo>{modal.nome}</S.Titulo>
               <S.Descricao>

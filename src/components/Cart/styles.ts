@@ -4,6 +4,15 @@ import { ButtonContainer } from '../Button/styles'
 
 import lixeiro from '../../assets/images/lixeiro.png'
 
+type InputGroupProps = {
+  maxWidth?: string
+}
+
+type RowProps = {
+  marginTop?: string
+  marginBottom?: string
+}
+
 export const Overlay = styled.div`
   position: absolute;
   top: 0;
@@ -30,6 +39,7 @@ export const CartContainer = styled.div`
 
 export const Sidebar = styled.aside`
   background-color: ${cores.laranja};
+  color: ${cores.amareloClaro};
   z-index: 1;
   padding: 32px 8px 0 8px;
   max-width: 360px;
@@ -102,23 +112,13 @@ export const CartItem = styled.li`
   }
 `
 
-type InputGroupProps = {
-  maxWidth?: string
-}
-
-type RowProps = {
-  marginTop?: string
-}
-
-type TabButtonProps = {
-  $isActive: boolean
-}
-
 export const Row = styled.div<RowProps>`
   display: flex;
-  column-gap: 24px;
+  column-gap: 16px;
   margin-top: ${(props) => props.marginTop || '0'};
+  margin-bottom: ${(props) => props.marginBottom || '0'};
   align-items: flex-end;
+  margin-top: 8px;
 
   @media (max-width: ${breakpoints.tablet}) {
     display: block;
@@ -138,10 +138,10 @@ export const InputGroup = styled.div<InputGroupProps>`
 
   input,
   select {
-    background-color: ${cores.branco};
+    background-color: ${cores.amareloClaro};
     height: 32px;
     padding: 0 8px;
-    border: 1px solid ${cores.branco};
+    border: 1px solid ${cores.amareloClaro};
     width: 100%;
 
     &.error {
@@ -151,30 +151,5 @@ export const InputGroup = styled.div<InputGroupProps>`
 
   @media (max-width: ${breakpoints.tablet}) {
     margin-top: 16px;
-  }
-`
-
-export const TabButton = styled.button<TabButtonProps>`
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: bold;
-  color: ${cores.branco};
-  background-color: ${(props) =>
-    props.$isActive ? cores.laranja : cores.amareloClaro};
-  height: 32px;
-  border: none;
-  margin-right: 16px;
-  padding: 0 8px;
-  cursor: pointer;
-
-  img {
-    height: 16px;
-    weight: 16px;
-    margin-right: 8px;
-  }
-
-  @media (max-width: ${breakpoints.tablet}) {
-    margin-top: 8px;
-    width: 100%;
   }
 `
