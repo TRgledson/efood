@@ -114,11 +114,10 @@ export const CartItem = styled.li`
 
 export const Row = styled.div<RowProps>`
   display: flex;
-  column-gap: 16px;
-  margin-top: ${(props) => props.marginTop || '0'};
+  column-gap: 32px;
+  margin-top: ${(props) => props.marginTop || '8px'};
   margin-bottom: ${(props) => props.marginBottom || '0'};
   align-items: flex-end;
-  margin-top: 8px;
 
   @media (max-width: ${breakpoints.tablet}) {
     display: block;
@@ -150,6 +149,11 @@ export const InputGroup = styled.div<InputGroupProps>`
   }
 
   @media (max-width: ${breakpoints.tablet}) {
-    margin-top: 16px;
+    margin-top: 8px;
   }
+`
+
+export const thanksForChoice = styled.p<RowProps>`
+  margin-top: 16px;
+  margin-bottom: 16px;
 `

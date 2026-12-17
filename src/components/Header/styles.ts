@@ -22,6 +22,11 @@ export const HeaderBar = styled.header<Props>`
     display: ${(props) => (props.$variant === 'flex' ? 'grid' : 'block')};
     grid-template-columns: ${(props) => (props.$variant === 'flex' ? '1fr auto 1fr' : 'none')};
     align-items: center;
+    @media (max-width: ${breakpoints.mobile}) {
+      display: ${(props) => (props.$variant === 'flex' ? 'flex' : 'block')};
+      justify-content: space-between;
+      align-items: center;
+    }
   }
 
   @media (max-width: ${breakpoints.tablet}) {
@@ -65,5 +70,9 @@ export const Titulo = styled.h1<Props>`
     padding: ${(props) => (props.$variant === 'flex' ? '0' : '8px')};
     margin: ${(props) => (props.$variant === 'flex' ? 'auto 8px 16px 8px' : '32px auto 32px auto')};
     font-size: ${(props) => (props.$variant === 'flex' ? '16px' : '32px')};
+
+    .NoneFlex {
+      display: none;
+    }
   }
 `

@@ -31,8 +31,10 @@ const Header = ({ $variant }: Props) => {
         style={{ backgroundImage: `url(${headerImg})` }}
       >
         <div className="container">
-          <S.Titulo $variant={$variant}>
-            <Link to="/">Restaurantes</Link>
+          <S.Titulo className="NoneFlex" $variant={$variant}>
+            <Link className="NoneFlex" to="/">
+              Restaurantes
+            </Link>
           </S.Titulo>
           <Link to="/">
             <img src={logo} alt="EFOOD"></img>

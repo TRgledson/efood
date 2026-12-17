@@ -77,7 +77,7 @@ export const Modal = styled.div`
     }
 
     @media (max-width: ${breakpoints.mobile}) {
-      max-width: 90%;
+      max-width: 75%;
       padding: 8px 24px 32px 24px;
 
       div {

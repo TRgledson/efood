@@ -2,12 +2,12 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { IMaskInput } from 'react-imask'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Button from '../Button'
 
 import type { RootReducer } from '../../store'
-import { close, remove } from '../../store/reducers/cart'
+import { close, remove, clear } from '../../store/reducers/cart'
 import { usePuchaseMutation } from '../../services/api'
 
 import * as S from './styles'
@@ -18,7 +18,7 @@ type Step = 'cart' | 'delivery' | 'payment'
 const Cart = () => {
   const { isOpen, items } = useSelector((state: RootReducer) => state.cart)
   const dispatch = useDispatch()
-  const [purchase, { data, isSuccess, isLoading }] = usePuchaseMutation()
+  const [purchase, { data, isSuccess, isLoading, reset }] = usePuchaseMutation()
   const [step, setStep] = useState<Step>('cart')
   const totalPrice = getTotalPrice(items)
 
@@ -75,7 +75,6 @@ const Cart = () => {
         .required('O campo é obrigatório')
     }),
     onSubmit: (values) => {
-      console.log('3) onSubmit chamado', values)
       purchase({
         delivery: {
           receiver: values.fullName,
@@ -129,15 +128,19 @@ const Cart = () => {
   }
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    console.log('1) handleSubmit chamado, step =', step)
     if (step !== 'payment') {
       e.preventDefault()
       if (step === 'delivery') goToPayment()
       return
     }
-    console.log('2) errors =', form.errors)
     form.handleSubmit(e)
   }
+
+  useEffect(() => {
+    if (isSuccess) {
+      dispatch(clear())
+    }
+  }, [isSuccess, dispatch])
 
   const checkInputHasError = (fieldName: string) => {
     const isTouched = fieldName in form.touched
@@ -149,6 +152,12 @@ const Cart = () => {
 
   const closeCart = () => {
     dispatch(close())
+
+    if (isSuccess) {
+      reset()
+      form.resetForm()
+      setStep('cart')
+    }
   }
 
   const removeItem = (id: number) => {
@@ -161,24 +170,26 @@ const Cart = () => {
       <S.Sidebar className="barra lateral">
         {isSuccess && data ? (
           <>
-            <h3>Pedido Realizado - ${data.orderId}</h3>
-            <p>
+            <h3>Pedido Realizado - {data.orderId}</h3>
+            <S.thanksForChoice>
               Estamos felizes em informar que seu pedido já está em processo de
-              preparação e, em breve, será entregue no endereço fornecido.
-            </p>
-            <p className="margin-top">
+              preparação e, em breve, será entregue no endereço fornecido.{' '}
+              <br /> <br /> <br />
               Gostaríamos de ressaltar que nossos entregadores não estão
-              autorizados a realizar cobranças extras.
-            </p>
-            <p className="margin-top">
+              autorizados a realizar cobranças extras. <br /> <br /> <br />
               Lembre-se da importância de higienizar as mãos após o recebimento
               do pedido, garantindo assim sua segurança e bem-estar durante a
-              refeição.
-            </p>
-            <p className="margin-top">
+              refeição. <br /> <br /> <br />
               Esperamos que desfrute de uma deliciosa e agradável experiência
               gastronômica. Bom apetite!
-            </p>
+            </S.thanksForChoice>
+            <Button
+              title="Clique aqui para Concluir"
+              type="button"
+              onClick={closeCart}
+            >
+              Concluir
+            </Button>
           </>
         ) : step === 'cart' ? (
           items.length > 0 ? (
@@ -339,7 +350,7 @@ const Cart = () => {
             {step === 'payment' && (
               <>
                 <h3>Pagamento - Valor a pagar {parseToBrl(totalPrice)}</h3>
-                <S.Row>
+                <S.Row marginTop="16px">
                   <S.InputGroup>
                     <label htmlFor="cardDisplayName">Nome no Cartão</label>
                     <input
@@ -374,7 +385,7 @@ const Cart = () => {
                       unmask={false}
                     />
                   </S.InputGroup>
-                  <S.InputGroup maxWidth="87px">
+                  <S.InputGroup maxWidth="88px">
                     <label htmlFor="cardCode">CVV</label>
                     <IMaskInput
                       type="text"
@@ -391,9 +402,9 @@ const Cart = () => {
                     />
                   </S.InputGroup>
                 </S.Row>
-                <S.Row marginTop="24px" marginBottom="16px">
+                <S.Row marginBottom="16px">
                   <S.InputGroup>
-                    <label htmlFor="expiresMonth">Mês de expiração</label>
+                    <label htmlFor="expiresMonth">Mês de vencimento</label>
                     <IMaskInput
                       type="text"
                       id="expiresMonth"
@@ -406,12 +417,12 @@ const Cart = () => {
                       className={
                         checkInputHasError('expiresMonth') ? 'error' : ''
                       }
-                      mask="00"
+                      mask="00/00"
                       unmask={false}
                     />
                   </S.InputGroup>
                   <S.InputGroup>
-                    <label htmlFor="expiresYear">Ano de expiração</label>
+                    <label htmlFor="expiresYear">Ano de vencimento</label>
                     <IMaskInput
                       type="text"
                       id="expiresYear"
@@ -431,9 +442,11 @@ const Cart = () => {
                 </S.Row>
                 <Button
                   type="submit"
-                  title="Clique aqui para finalizar a compra"
+                  title="Clique aqui para finalizar o pagamento"
                 >
-                  {isLoading ? 'Finalizando compra...' : 'Finalizar compra'}
+                  {isLoading
+                    ? 'Finalizando pagamento...'
+                    : 'Finalizar pagamento'}
                 </Button>
                 <Button
                   type="button"
