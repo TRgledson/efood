@@ -47,7 +47,7 @@ const Cart = () => {
         .min(3, 'O nome da Cidade precisa está completo')
         .required('O campo é obrigatório'),
       deliveryZipCode: Yup.string()
-        .min(8, 'CEP incompleto')
+        .min(9, 'CEP incompleto')
         .required('O campo é obrigatório'),
       deliveryNumber: Yup.string()
         .min(1, 'Numero não foi preenchido')
